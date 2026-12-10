@@ -14,9 +14,10 @@ extension API 0.3), passed the extension's 17 tests and the same 42 text
 functional suites with the drafter on November 13, and so did 0.4.0 on Gufo
 0.35.0 (`0260e116`) on November 17, the failing suites with the same
 answers. 0.4.1 on Gufo 0.36.0 (`4a7d8c6d`, November 24) passes the 17 tests
-and 43 of the 53 suites, whose 0.36.0 versions changed three of them, and
+and 43 of the 53 suites, whose 0.36.0 versions changed three of them,
 0.4.2 on Gufo 0.37.0 (`684b716a`, November 26) the 17 tests and 44 of the
-53 suites (see [below](#functional-api-suites)).
+53 suites, and 0.4.3 on Gufo 0.41.0 (`06aea4c2`, December 9) the same
+(see [below](#functional-api-suites)).
 
 ## ROCm runtime versus llama.cpp
 
@@ -133,7 +134,17 @@ Gufo 0.37.0's `cache-concurrency` starts each system prompt with
 `Session label:` and labels the unrelated group by index instead of by code
 word, so the model no longer answers with the label: 0.4.2 passes it and 44
 of 53 suites with the drafter. The other nine fail as on 0.36.0, with the
-same answers. The lists below are for Gufo 0.37.0's suites.
+same answers.
+
+On Gufo 0.41.0 (`06aea4c2`, December 9) 0.4.3 passes the 17 tests and the
+same 44 of 53 suites with the drafter, accepting 18,700 of 25,734 drafted
+tokens; the other nine fail as on 0.37.0. With the projector and without the
+drafter 53 of 63 pass: the failing text suites below except
+`tool-schema-edges` fail again, and so do `image-detail` and `image-count`.
+The registry's 0.4.0, installed by name as a module into a Gufo 0.41.0
+without built-in extensions, passes `discovery` and `stops` and fails
+`conversation` as below. The lists below are for Gufo 0.37.0's suites;
+0.41.0's give the same.
 
 Passed: discovery, openai-count-tokens, messages-count-tokens,
 messages-image-counts, responses, stops, structured, tool-streaming,
